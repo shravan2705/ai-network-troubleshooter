@@ -13,6 +13,13 @@ It runs against a **simulated network**, so it's safe to try anywhere:
 - No data is read from the machine you run it on: no hostnames, IPs, interfaces or config.
 - It runs **offline and free** by default. Add `--live` to have Claude drive the investigation.
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img src="docs/flow-light.svg" width="100%" alt="A ticket goes to the agent, which runs diagnostics: DNS lookup, traceroute, routes and firewall. A human approves the one proposed change. The agent applies it and re-tests. If declined, nothing changes.">
+</picture>
+
 ---
 
 ## Contents
@@ -27,6 +34,7 @@ It runs against a **simulated network**, so it's safe to try anywhere:
 - [Run the tools yourself](#run-the-tools-yourself)
 - [How it works](#how-it-works)
 - [Add your own scenario](#add-your-own-scenario)
+- [Security view](#security-view)
 - [Tests](#tests)
 - [Taking this to a real network](#taking-this-to-a-real-network)
 - [FAQ](#faq)
@@ -295,6 +303,15 @@ SCENARIOS["return-path"] = {
 Then run `python3 troubleshoot.py --scenario return-path --live` and see whether Claude finds it.
 The offline agent only knows the DNS / route / firewall method, so new kinds of faults are a
 good way to see the difference between a fixed method and a model that reasons.
+
+## Security view
+
+How this project maps to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), including what it does **not** cover.
+
+| Risk | Control in this repo | Proof | Not covered |
+|---|---|---|---|
+| **ASI02 Tool Misuse** | Only three narrow change types, each validated and approved by a person; read-only mode removes the tool | `test_declined_change_is_not_applied`, `test_read_only_never_offers_apply_fix` | Automatic rollback of an approved change that turns out wrong |
+| **ASI09 Human-Agent Trust Exploitation** | Every proposed change must state its reason, and no approver means no change | `test_no_approver_means_no_change` | An approver who clicks yes without reading |
 
 ## Tests
 
