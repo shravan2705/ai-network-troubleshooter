@@ -212,7 +212,7 @@ itself, using the same tools, the same approval gate and the same simulated netw
 
 ```bash
 pip install -r requirements.txt
-ant auth login                    # or: export ANTHROPIC_API_KEY=...
+ant auth login                    # or: export ANTHROPIC_API_KEY=...  (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
 python3 troubleshoot.py --scenario firewall --live
 ```
 
