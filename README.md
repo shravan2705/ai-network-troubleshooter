@@ -13,6 +13,15 @@ It runs against a **simulated network**, so it's safe to try anywhere:
 - No data is read from the machine you run it on: no hostnames, IPs, interfaces or config.
 - It runs **offline and free** by default. Add `--live` to have Claude drive the investigation.
 
+**Try it now** (Python 3.9+, nothing to install):
+
+```bash
+git clone https://github.com/shravan2705/ai-network-troubleshooter && cd ai-network-troubleshooter
+python3 troubleshoot.py --scenario firewall
+```
+
+It finds a blocked port and asks you before it changes the firewall. More options are in the [quick start](#quick-start).
+
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
